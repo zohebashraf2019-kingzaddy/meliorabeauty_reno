@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ivory font-sans text-espresso antialiased; font-feature-settings: "ss01"; }
+  ::selection { @apply bg-nude/50 text-espresso; }
+  h1, h2, h3, .font-serif { font-family: "Cormorant Garamond", Georgia, serif; }
+  :focus-visible { outline: 2px solid #A58B66; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-luxe text-gold; }
+  .display { @apply font-serif font-light leading-[0.95] tracking-[-0.01em]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] transition duration-300; }
+  .btn-primary { @apply btn bg-espresso text-ivory hover:bg-mocha; }
+  .btn-gold { @apply btn bg-gold text-white hover:bg-mocha; }
+  .btn-outline { @apply btn border border-espresso/25 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory; }
+  .btn-light { @apply btn border border-ivory/40 text-ivory hover:bg-ivory hover:text-espresso; }
+  .link-underline { @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100; }
+  .hairline { @apply h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent; }
+  .card { @apply rounded-[28px] border border-sand bg-white/60 backdrop-blur-sm; }
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 38s linear infinite; }
+@keyframes float-slow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.animate-float { animation: float-slow 7s ease-in-out infinite; }
+@keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+.animate-scroll-dot { animation: scroll-dot 2s ease-in-out infinite; }
